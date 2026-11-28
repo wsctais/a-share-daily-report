@@ -1,0 +1,71 @@
+name: 收盘日报
+
+on:
+  schedule:
+    # 北京时间 15:10（UTC 07:10），工作日
+    - cron: "10 7 * * 1-5"
+  workflow_dispatch:
+  # 代码或自选股有改动时立即跑一次（只匹配代码文件，避免机器人提交触发循环）
+  push:
+    branches: [main]
+    paths:
+      - "report.py"
+      - "watchlist.json"
+      - ".github/workflows/daily.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 生成日报
+        run: python report.py
+
+      - name: 提交结果
+        run: |
+          git config user.name "daily-report-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "日报 $(TZ=Asia/Shanghai date +%F)"
+            git push
+          fi
+
+      - name: 准备 Pages 产物
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: report
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
