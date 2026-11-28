@@ -51,12 +51,15 @@ jobs:
             git push
           fi
 
+      # 首次运行尝试自动开启 Pages；若账号限制不允许，此步失败不影响日报生成
       - name: 准备 Pages 产物
         uses: actions/configure-pages@v5
+        continue-on-error: true
         with:
           enablement: true
 
       - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
         with:
           path: public
 
@@ -73,3 +76,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
