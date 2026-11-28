@@ -43,7 +43,7 @@ def http_get(url, retries=3, timeout=12):
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             last = e
             if i < retries - 1:
                 time.sleep(1.2 * (i + 1))
@@ -150,7 +150,6 @@ def analyze_stock(item, quote_fields, kline):
     lows = [r[4] for r in kline]
     vols = [r[5] for r in kline]
 
-    # 用K线补齐最新价（盘中/接口异常时）
     if price is None and closes:
         price = closes[-1]
         ts = kline[-1][0].replace("-", "") + "150000"
@@ -164,18 +163,15 @@ def analyze_stock(item, quote_fields, kline):
         base = closes[-1 - n]
         return (price - base) / base * 100.0 if base else None
 
-    # 60日位置
     pos60 = None
     if len(closes) >= 60:
         lo, hi = min(lows[-60:]), max(highs[-60:])
         if hi > lo:
             pos60 = (price - lo) / (hi - lo) * 100.0
 
-    # 20日新高（不含当日）
     high20_prev = max(highs[-21:-1]) if len(highs) >= 21 else None
     low20_prev = min(lows[-21:-1]) if len(lows) >= 21 else None
 
-    # 量能：当日量 / 前5日均量
     vol_ratio = None
     today_vol = fnum(quote_fields[36])
     if today_vol and len(vols) >= 6:
@@ -183,7 +179,6 @@ def analyze_stock(item, quote_fields, kline):
         if base_vol > 0:
             vol_ratio = today_vol / base_vol
 
-    # 趋势与标签
     tags = []
     if ma5 and ma20 and ma60:
         if price > ma5 > ma20 > ma60:
@@ -212,7 +207,6 @@ def analyze_stock(item, quote_fields, kline):
     if c5 is not None and abs(c5) >= 8:
         tags.append("5日%s%.0f%%" % ("涨" if c5 > 0 else "跌", abs(c5)))
 
-    # 一句话点评
     parts = ["%s收盘%s，%s%s%%。" % (name, fmt(price), "涨" if (pct or 0) >= 0 else "跌", fmt(abs(pct or 0)))]
     parts.append(trend_note + "。")
     if bias20 is not None and bias20 >= 8:
@@ -454,7 +448,7 @@ def main():
             continue
         try:
             kline = fetch_kline(s["code"])
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             print("  K线获取失败 %s：%s" % (s["code"], e))
             kline = []
         row = analyze_stock(s, q, kline)
@@ -467,7 +461,6 @@ def main():
     if not rows:
         raise SystemExit("没有成功获取任何股票数据")
 
-    # 交易日判定：快照时间戳里的日期
     trade_date = today
     is_today = True
     if ts_list:
@@ -486,8 +479,11 @@ def main():
 
     summary = []
     if idx_data:
-        idx_txt = "、".join(["%s%s%%" % (i["name"], ("+" if (i["pct"] or 0) > 0 else "") + fmt(i["pct")) for i in idx_data])
-        summary.append("指数：%s。" % idx_txt)
+        pieces = []
+        for i in idx_data:
+            prefix = "+" if (i["pct"] or 0) > 0 else ""
+            pieces.append(i["name"] + prefix + fmt(i["pct"]) + "%")
+        summary.append("指数：%s。" % "、".join(pieces))
     summary.append("自选股平均涨跌幅 %s%%，%d 涨 %d 跌。" % (fmt(avg), len(ups), len(downs)))
     summary.append("最强 %s（%s%%），最弱 %s（%s%%）。"
                    % (strongest["name"], fmt(strongest["pct"]), weakest["name"], fmt(weakest["pct"])))
@@ -524,7 +520,7 @@ def main():
     with open(os.path.join(PUBLIC, "reports", trade_date + ".md"), "w", encoding="utf-8") as f:
         f.write(md)
 
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<" + chr(92) + "/")
     html = HTML_TEMPLATE.replace("__DATA__", payload)
     with open(os.path.join(PUBLIC, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
