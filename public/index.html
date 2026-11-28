@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股收盘日报</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e14;color:#e6e9ef;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5;padding:22px 16px 40px}
+.wrap{max-width:1080px;margin:0 auto}
+header{margin-bottom:20px}
+h1{font-size:21px;font-weight:600;letter-spacing:.5px}
+.meta{margin-top:6px;font-size:12px;color:#8b94a7}
+.warn{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:6px;background:#2a2113;color:#e0b35a;font-size:12px;border:1px solid #3d3018}
+.indices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 22px}
+.icard{background:#121722;border:1px solid #1e2532;border-radius:12px;padding:14px 16px}
+.iname{font-size:12px;color:#8b94a7}
+.ival{font-size:22px;font-weight:600;margin-top:6px;letter-spacing:-.3px}
+.ipct{font-size:13px;margin-top:4px}
+.iamt{font-size:11px;color:#6f7a8f;margin-top:6px}
+.up{color:#ff5252}.down{color:#22c07a}.flat{color:#8b94a7}
+h2{font-size:14px;color:#9aa4b8;font-weight:500;margin:26px 0 12px;letter-spacing:.5px}
+.stocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:#121722;border:1px solid #1e2532;border-radius:14px;padding:16px}
+.head{display:flex;align-items:baseline;gap:8px}
+.nm{font-size:16px;font-weight:600}
+.cd{font-size:11px;color:#6f7a8f}
+.pct{margin-left:auto;font-size:14px;font-weight:600}
+.mid{display:flex;align-items:flex-end;gap:12px;margin-top:10px}
+.price{font-size:26px;font-weight:600;letter-spacing:-.5px}
+.spark{flex:1;height:38px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #1b212d}
+.cell label{display:block;font-size:11px;color:#6f7a8f}
+.cell b{font-size:13px;font-weight:500;color:#cfd6e4}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#1b2331;color:#8fb3ff;border:1px solid #263247}
+.comment{margin-top:12px;font-size:12.5px;color:#9aa4b8;line-height:1.65}
+.summary{background:#121722;border:1px solid #1e2532;border-radius:14px;padding:16px 18px}
+.summary li{font-size:13px;color:#b8c0d0;margin-left:16px;margin-bottom:8px}
+footer{margin-top:28px;font-size:11.5px;color:#5f6878;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>A股收盘日报 · <span id="day"></span></h1>
+    <div class="meta" id="meta"></div>
+    <div class="warn" id="warn" style="display:none"></div>
+  </header>
+  <div class="indices" id="indices"></div>
+  <h2>自选股</h2>
+  <div class="stocks" id="stocks"></div>
+  <h2>今日要点</h2>
+  <div class="summary"><ul id="summary"></ul></div>
+  <footer>数据由公开行情接口自动抓取并计算，仅供个人复盘记录，不构成任何投资建议。<br>项目：每日北京时间 15:10 自动运行。</footer>
+</div>
+<script>
+const D = {"trade_date": "2026-11-27", "generated_at": "2026-11-28 12:47", "is_today": false, "indices": [{"name": "上证指数", "price": 3606.49, "pct": 3.73, "amount_yi": 9298.0}, {"name": "深证成指", "price": 10814.02, "pct": 7.24, "amount_yi": 10700.0}, {"name": "创业板指", "price": 2443.96, "pct": 11.61, "amount_yi": 5440.0}], "stocks": [{"code": "sh600519", "name": "贵州茅台", "price": 1472.36, "pct": 0.23, "amount_yi": 58.49, "turnover": 0.32, "ma5": 1463.04, "ma20": 1450.89, "ma60": 1346.58, "bias20": 1.48, "pos60": 93.6, "vol_ratio": 0.81, "chg5": -0.9, "trend": "多头排列", "tags": [], "comment": "贵州茅台收盘1472.36，涨0.23%。均线依次向上，趋势结构完整。处于60日区间高位（94%位）。", "spark": [1439.1, 1480.0, 1446.44, 1452.0, 1453.0, 1444.99, 1439.0, 1402.3, 1410.27, 1435.26, 1453.9, 1457.7, 1442.66, 1460.21, 1485.75, 1439.0, 1460.0, 1474.84, 1469.0, 1472.36], "ts": "20261127161454"}, {"code": "sz300750", "name": "宁德时代", "price": 215.89, "pct": 5.71, "amount_yi": 152.3, "turnover": 1.7, "ma5": 216.66, "ma20": 237.46, "ma60": 276.51, "bias20": -9.09, "pos60": 9.2, "vol_ratio": 1.35, "chg5": -5.22, "trend": "空头排列", "tags": [], "comment": "宁德时代收盘215.89，涨5.71%。均线依次向下，反弹需谨慎。偏离20日线-9.09%，短线超跌，等修复信号。处于60日区间低位（9%位）。", "spark": [240.19, 249.32, 252.88, 264.06, 254.22, 248.64, 249.95, 246.66, 240.0, 237.7, 240.5, 238.5, 241.01, 234.58, 227.78, 227.39, 227.37, 208.42, 204.22, 215.89], "ts": "20261127161415"}, {"code": "sh600036", "name": "招商银行", "price": 42.58, "pct": -1.84, "amount_yi": 60.49, "turnover": 0.69, "ma5": 43.19, "ma20": 43.06, "ma60": 42.06, "bias20": -1.11, "pos60": 68.0, "vol_ratio": 1.23, "chg5": -3.23, "trend": "震荡", "tags": [], "comment": "招商银行收盘42.58，跌1.84%。多空纠缠，方向未明。", "spark": [43.18, 42.69, 42.54, 42.54, 42.88, 43.01, 43.01, 42.56, 42.63, 42.93, 43.4, 43.45, 43.12, 43.32, 44.0, 43.26, 43.52, 43.2, 43.38, 42.58], "ts": "20261127161457"}, {"code": "sh688981", "name": "中芯国际", "price": 134.42, "pct": 15.38, "amount_yi": 123.07, "turnover": 4.84, "ma5": 124.21, "ma20": 114.35, "ma60": 113.45, "bias20": 17.55, "pos60": 98.6, "vol_ratio": 1.57, "chg5": 7.14, "trend": "多头排列", "tags": ["创20日新高"], "comment": "中芯国际收盘134.42，涨15.38%。均线依次向上，趋势结构完整。偏离20日线+17.55%，涨幅偏急，留意回踩。处于60日区间高位（99%位）。", "spark": [100.0, 102.11, 111.3, 110.69, 110.9, 109.02, 107.75, 109.31, 111.72, 110.5, 106.44, 113.45, 115.1, 122.25, 125.46, 121.6, 126.51, 122.0, 116.5, 134.42], "ts": "20261127161500"}, {"code": "sz002594", "name": "比亚迪", "price": 76.13, "pct": 3.41, "amount_yi": 29.12, "turnover": 1.11, "ma5": 75.64, "ma20": 80.83, "ma60": 83.12, "bias20": -5.82, "pos60": 15.6, "vol_ratio": 1.27, "chg5": -4.46, "trend": "短线走弱", "tags": [], "comment": "比亚迪收盘76.13，涨3.41%。跌破20日线，短均线下压。处于60日区间低位（16%位）。", "spark": [84.15, 84.95, 85.15, 86.25, 85.23, 84.9, 84.44, 82.04, 80.32, 79.99, 80.49, 80.35, 80.15, 80.38, 79.68, 78.04, 75.96, 74.45, 73.62, 76.13], "ts": "20261127161457"}], "summary": ["指数：上证指数+3.73%、深证成指+7.24%、创业板指+11.61%。", "自选股平均涨跌幅 4.58%，4 涨 1 跌。", "最强 中芯国际（15.38%），最弱 招商银行（-1.84%）。", "结构偏强：贵州茅台、中芯国际。", "结构偏弱：宁德时代、比亚迪，留意均线压力。", "创20日新高：中芯国际。"], "stats": {"count": 5, "up": 4, "down": 1, "avg_pct": 4.58}};
+const f = (v,d) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toFixed(d===undefined?2:d);
+const site = p => (p>0?'up':(p<0?'down':'flat'));
+const sign = p => (p>0?'+':'');
+document.getElementById('day').textContent = D.trade_date;
+document.getElementById('meta').textContent = '生成时间 ' + D.generated_at + '（北京时间）';
+if(!D.is_today){const w=document.getElementById('warn');w.style.display='inline-block';w.textContent='非交易日运行，展示最近一个交易日收盘数据';}
+
+document.getElementById('indices').innerHTML = D.indices.map(function(i){
+  return '<div class="icard"><div class="iname">'+i.name+'</div><div class="ival '+site(i.pct)+'">'+f(i.price)+'</div><div class="ipct '+site(i.pct)+'">'+sign(i.pct)+f(i.pct)+'%</div>'
+    +(i.amount_yi? '<div class="iamt">成交 '+f(i.amount_yi,0)+' 亿</div>':'')+'</div>';
+}).join('');
+
+function spark(arr,color){
+  if(!arr||arr.length<2) return '';
+  const w=160,h=38,min=Math.min.apply(null,arr),max=Math.max.apply(null,arr),rng=(max-min)||1;
+  const pts=arr.map(function(v,i){return (i/(arr.length-1)*w).toFixed(1)+','+(h-4-((v-min)/rng)*(h-8)).toFixed(1);}).join(' ');
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+}
+
+document.getElementById('stocks').innerHTML = D.stocks.map(function(s){
+  const col = s.pct>0?'#ff5252':(s.pct<0?'#22c07a':'#8b94a7');
+  const tags = s.tags.length? '<div class="tags">'+s.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div>' : '';
+  return '<div class="card">'
+    +'<div class="head"><span class="nm">'+s.name+'</span><span class="cd">'+s.code.slice(2)+'</span><span class="pct '+site(s.pct)+'">'+sign(s.pct)+f(s.pct)+'%</span></div>'
+    +'<div class="mid"><span class="price '+site(s.pct)+'">'+f(s.price)+'</span>'+spark(s.spark,col)+'</div>'
+    +'<div class="grid">'
+    +'<div class="cell"><label>MA20</label><b>'+f(s.ma20)+'</b></div>'
+    +'<div class="cell"><label>偏离20日线</label><b>'+sign(s.bias20)+f(s.bias20)+'%</b></div>'
+    +'<div class="cell"><label>量能</label><b>'+(s.vol_ratio?f(s.vol_ratio)+'×':'—')+'</b></div>'
+    +'<div class="cell"><label>60日位置</label><b>'+(s.pos60===null?'—':f(s.pos60,0)+'%')+'</b></div>'
+    +'</div>'+tags
+    +'<div class="comment">'+s.comment+'</div></div>';
+}).join('');
+
+document.getElementById('summary').innerHTML = D.summary.map(function(t){return '<li>'+t+'</li>';}).join('');
+</script>
+</body>
+</html>
