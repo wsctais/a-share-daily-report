@@ -1,0 +1,138 @@
+{
+  "trade_date": "2026-12-16",
+  "generated_at": "2026-12-16 10:54",
+  "is_today": true,
+  "indices": [
+    {
+      "name": "上证指数",
+      "price": 3622.46,
+      "pct": -0.14,
+      "amount_yi": 3265.0
+    },
+    {
+      "name": "深证成指",
+      "price": 10769.23,
+      "pct": -0.02,
+      "amount_yi": 3582.0
+    },
+    {
+      "name": "创业板指",
+      "price": 2340.28,
+      "pct": 0.48,
+      "amount_yi": 1594.0
+    }
+  ],
+  "stocks": [
+    {
+      "code": "sh600519",
+      "name": "贵州茅台",
+      "price": 1513.58,
+      "pct": -0.75,
+      "amount_yi": 19.98,
+      "turnover": 0.11,
+      "ma5": null,
+      "ma20": null,
+      "ma60": null,
+      "bias20": null,
+      "pos60": null,
+      "vol_ratio": null,
+      "chg5": null,
+      "trend": "数据不足",
+      "tags": [],
+      "comment": "贵州茅台收盘1513.58，跌0.75%。历史K线不够，无法判断均线结构。",
+      "spark": [],
+      "ts": "20261216105416"
+    },
+    {
+      "code": "sz300750",
+      "name": "宁德时代",
+      "price": 205.08,
+      "pct": -0.11,
+      "amount_yi": 21.57,
+      "turnover": 0.25,
+      "ma5": null,
+      "ma20": null,
+      "ma60": null,
+      "bias20": null,
+      "pos60": null,
+      "vol_ratio": null,
+      "chg5": null,
+      "trend": "数据不足",
+      "tags": [],
+      "comment": "宁德时代收盘205.08，跌0.11%。历史K线不够，无法判断均线结构。",
+      "spark": [],
+      "ts": "20261216105415"
+    },
+    {
+      "code": "sh600036",
+      "name": "招商银行",
+      "price": 42.4,
+      "pct": 0.24,
+      "amount_yi": 12.52,
+      "turnover": 0.14,
+      "ma5": null,
+      "ma20": null,
+      "ma60": null,
+      "bias20": null,
+      "pos60": null,
+      "vol_ratio": null,
+      "chg5": null,
+      "trend": "数据不足",
+      "tags": [],
+      "comment": "招商银行收盘42.40，涨0.24%。历史K线不够，无法判断均线结构。",
+      "spark": [],
+      "ts": "20261216105417"
+    },
+    {
+      "code": "sh688981",
+      "name": "中芯国际",
+      "price": 121.72,
+      "pct": 0.46,
+      "amount_yi": 16.51,
+      "turnover": 0.68,
+      "ma5": null,
+      "ma20": null,
+      "ma60": null,
+      "bias20": null,
+      "pos60": null,
+      "vol_ratio": null,
+      "chg5": null,
+      "trend": "数据不足",
+      "tags": [],
+      "comment": "中芯国际收盘121.72，涨0.46%。历史K线不够，无法判断均线结构。",
+      "spark": [],
+      "ts": "20261216105417"
+    },
+    {
+      "code": "sz002594",
+      "name": "比亚迪",
+      "price": 74.54,
+      "pct": -2.77,
+      "amount_yi": 13.85,
+      "turnover": 0.53,
+      "ma5": null,
+      "ma20": null,
+      "ma60": null,
+      "bias20": null,
+      "pos60": null,
+      "vol_ratio": null,
+      "chg5": null,
+      "trend": "数据不足",
+      "tags": [],
+      "comment": "比亚迪收盘74.54，跌2.77%。历史K线不够，无法判断均线结构。",
+      "spark": [],
+      "ts": "20261216105415"
+    }
+  ],
+  "summary": [
+    "指数：上证指数-0.14%、深证成指-0.02%、创业板指+0.48%。",
+    "自选股平均涨跌幅 -0.59%，2 涨 3 跌。",
+    "最强 中芯国际（0.46%），最弱 比亚迪（-2.77%）。"
+  ],
+  "stats": {
+    "count": 5,
+    "up": 2,
+    "down": 3,
+    "avg_pct": -0.59
+  }
+}
