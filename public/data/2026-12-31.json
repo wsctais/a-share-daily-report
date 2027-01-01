@@ -1,7 +1,7 @@
 {
   "trade_date": "2026-12-31",
-  "generated_at": "2026-12-31 23:14",
-  "is_today": true,
+  "generated_at": "2027-01-01 23:45",
+  "is_today": false,
   "indices": [
     {
       "name": "上证指数",
